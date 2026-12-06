@@ -17,6 +17,14 @@ or reject. Every observation points to the document, page and value it came from
 It runs on the officer's own computer, works without the internet, and never decides on its own: the officer's
 verdict is what goes into the memorandum.
 
+**Demo video:** [youtu.be/qjPpenbyvgQ](https://youtu.be/qjPpenbyvgQ) (3 min 39 s) ·
+**Windows app:** [MargSutra-windows.zip](https://github.com/RudreshRajvansh/margsutra/releases/download/v1.0.0/MargSutra-windows.zip)
+
+**Documents:** [Concept note](deliverables/MargSutra_Concept_Note.pdf) ·
+[Technical documentation](deliverables/MargSutra_Technical_Documentation.pdf) ·
+[Project report](deliverables/MargSutra_Report.pdf) ·
+[Pitch deck (PDF)](deliverables/MargSutra_Pitch_Deck.pdf) · [Pitch deck (PowerPoint)](deliverables/MargSutra_Pitch_Deck.pptx)
+
 ---
 
 ## Contents
