@@ -7,8 +7,9 @@ Settings come from the `ai:` block of the project file:
       fast_model: gemini-3.5-flash-lite
       ollama_url: http://localhost:11434
 
-The Gemini key is read from the GEMINI_API_KEY environment variable, or from the key pasted on the app's AI page
-(kept in ~/.margsutra, outside the project) - never from a file in the repository.
+The Gemini key is read from the GEMINI_API_KEY environment variable, from a .env file in the app folder
+(GEMINI_API_KEY=...; git-ignored), or from the key pasted on the app's AI page (kept in ~/.margsutra, outside the
+project).
 
 Guarantees the rest of the code relies on:
   - answers are JSON that follows the given schema (validated, retried once if not);
@@ -50,9 +51,9 @@ KEY_FILE = Path.home() / ".margsutra" / "gemini_api_key"
 def _key_and_source() -> tuple[str | None, str]:
     """GEMINI_API_KEY from the environment; on Windows also the user variable set with `setx` after this process
     started (a running web server picks it up without a restart); else the key pasted in the app (KEY_FILE)."""
-    key = os.environ.get("GEMINI_API_KEY")
+    key = os.environ.get("GEMINI_API_KEY")  # also set from the app folder's .env file (project.py)
     if key:
-        return key, "environment"
+        return key, "env_file" if "GEMINI_API_KEY" in project.FROM_ENV_FILE else "environment"
     if os.name == "nt":
         try:
             import winreg

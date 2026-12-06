@@ -10,8 +10,8 @@ const TCS_COLOURS = ["#3d4348", "#4a5157", "#353b40", "#565d63", "#2f3439", "#60
 
 const TILE_URL = {
   satellite: { url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
-               credit: "Imagery © Esri, Maxar, Earthstar Geographics", budget: 220 },
-  street: { url: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, credit: "© OpenStreetMap contributors", budget: 60 },
+               attribution: "Imagery © Esri, Maxar, Earthstar Geographics", budget: 220 },
+  street: { url: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, attribution: "© OpenStreetMap contributors", budget: 60 },
 };
 const lon2x = (lon, z) => ((lon + 180) / 360) * 2 ** z;
 const lat2y = (lat, z) => ((1 - Math.log(Math.tan((lat * Math.PI) / 180) + 1 / Math.cos((lat * Math.PI) / 180)) / Math.PI) / 2) * 2 ** z;
@@ -136,7 +136,7 @@ export function mount(el, data, findings, { colours, onPick, describe }) {
   try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch { return null; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   el.append(renderer.domElement);
-  const attrib = Object.assign(document.createElement("span"), { className: "map3d-credit" }); el.append(attrib);
+  const attrib = Object.assign(document.createElement("span"), { className: "map3d-attribution" }); el.append(attrib);
   const scene = new THREE.Scene(), bg = new THREE.Color(colours.ground);
   scene.background = bg; scene.fog = new THREE.Fog(bg, 260, 520);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 2000);
@@ -389,7 +389,7 @@ export function mount(el, data, findings, { colours, onPick, describe }) {
     ground.visible = grid.visible = !on;
     scene.fog.far = on ? 900 : 520;
     road.traverse((o) => { if (o.material && !(o instanceof THREE.Line)) { o.material.transparent = on; o.material.opacity = on ? 0.55 : 1; } });
-    attrib.textContent = on ? TILE_URL[kind].credit : "";
+    attrib.textContent = on ? TILE_URL[kind].attribution : "";
     if (!on) { tick(); return; }
     const tex = await stitch(kind, data.stations, renderer.capabilities.maxTextureSize);
     if (imageryKind !== kind) { tex.texture.dispose(); return; }  // switched again while loading

@@ -21,6 +21,30 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = ROOT / "projects"
+
+
+def _load_env_file(path: Path = ROOT / ".env") -> set[str]:
+    """Settings from a .env file in the app folder (KEY=value lines, # comments), e.g. GEMINI_API_KEY or
+    MARGSUTRA_PASSWORD. A variable already set in the environment wins. Returns the names taken from the file."""
+    taken = set()
+    try:
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except OSError:
+        return taken
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = (s.strip() for s in line.removeprefix("export ").split("=", 1))
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name) and value and name not in os.environ:
+            os.environ[name] = value
+            taken.add(name)
+    return taken
+
+
+FROM_ENV_FILE = _load_env_file()
 SAMPLE = "sample"
 
 # The documents of a DPR package the checks read: code -> (what it is, file types accepted).

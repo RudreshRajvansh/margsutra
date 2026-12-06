@@ -214,8 +214,12 @@ def search(query: str, k: int = 8, document: str = "") -> list[dict]:
              "read_by_ocr": d["ocr"], "snippet": _snippet(d["text"], set(idf))} for s, d in scored[:k]]
 
 
-if __name__ == "__main__":
+def main() -> None:
     t = time.perf_counter()
     s = build()
     print(f"{s['pages']} pages, sheet parts and slides of {s['documents']} documents indexed ({s['reused']} unchanged), "
           f"{s['ocr_pages']} scanned pages read by OCR, {time.perf_counter() - t:.0f}s")
+
+
+if __name__ == "__main__":
+    main()

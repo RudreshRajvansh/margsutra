@@ -69,6 +69,27 @@ async def same_project(request: Request, call_next):
     return await call_next(request)
 
 
+# On a server: MARGSUTRA_PASSWORD (environment or .env) makes the browser ask for it before anything is served
+# (any user name). Unset, as on an officer's own computer, the app opens directly.
+@app.middleware("http")
+async def password_gate(request: Request, call_next):
+    password = os.environ.get("MARGSUTRA_PASSWORD")
+    if password:
+        import base64
+        import secrets
+        given = ""
+        scheme, _, token = request.headers.get("authorization", "").partition(" ")
+        if scheme.lower() == "basic":
+            try:
+                given = base64.b64decode(token).decode("utf-8").partition(":")[2]
+            except ValueError:
+                pass
+        if not secrets.compare_digest(given.encode(), password.encode()):
+            return Response("Password required", status_code=401,
+                            headers={"WWW-Authenticate": 'Basic realm="MargSutra", charset="UTF-8"'})
+    return await call_next(request)
+
+
 def _open_saved() -> None:
     try:
         project.activate(ACTIVE.read_text(encoding="utf-8").strip())
