@@ -25,6 +25,9 @@ RUN if [ "$WITH_HINDI" = "1" ]; then \
       && (pip install --no-cache-dir IndicTransToolkit==1.1.1 || echo "IndicTransToolkit not built: plain tagging is used"); \
     fi
 COPY . .
+# some hosts (Hugging Face Spaces) run the container as a non-root user: projects, outputs and the model cache
+# are written under /app, so it must be writable by any user
+RUN mkdir -p projects out && chmod -R a+rwX /app
 # the model cache sits in out/, so a mounted disk keeps it across restarts
 ENV PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 HF_HOME=/app/out/hf
 EXPOSE 8000
