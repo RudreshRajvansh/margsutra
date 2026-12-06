@@ -1,0 +1,130 @@
+# MargSutra clause library: the codes, their editions, and the limits the compliance checks use.
+#
+# Codes are data, not code: an officer adds a circular or a new edition here and re-runs, no programming.
+# Every limit records the edition it comes from and how it was verified, and every finding quotes both.
+#
+#   verified: text    -> read from the printed standard itself
+#   verified: derived -> same value as the earlier edition, confirmed by a secondary source; check against the print
+
+library_version: "2026.12-1"
+
+# The manual the limits are taken from when the project file does not name one (config/project.yaml: standards).
+default_manual: "IRC:SP:84"
+
+codes:
+  "IRC:SP:84":
+    title: Manual of Specifications and Standards for Four Laning of Highways
+    applies_to: {lanes: 4}
+    editions:
+      "2019": {status: current}
+      "2014": {status: superseded, superseded_by: "2019"}
+      "2009": {status: superseded, superseded_by: "2014"}
+  "IRC:SP:73":
+    title: Manual of Specifications and Standards for Two Laning of Highways with Paved Shoulder
+    applies_to: {lanes: 2}
+    editions:
+      "2018": {status: current}
+      "2015": {status: superseded, superseded_by: "2018"}
+  "IRC:SP:87":
+    title: Manual of Specifications and Standards for Six Laning of Highways
+    applies_to: {lanes: 6}
+    editions:
+      "2019": {status: current}
+      "2013": {status: superseded, superseded_by: "2019"}
+  "IRC:SP:99":
+    title: Manual of Specifications and Standards for Expressways
+    applies_to: {lanes: expressway}
+    editions:
+      "2018": {status: current}
+  "IRC:37":
+    title: Guidelines for the Design of Flexible Pavements
+    editions:
+      "2018": {status: current}
+      "2012": {status: superseded, superseded_by: "2018", note: "4th revision of the flexible pavement guidelines"}
+  "IRC:58":
+    title: Guidelines for the Design of Plain Jointed Rigid Pavements
+    editions:
+      "2015": {status: current}
+      "2011": {status: superseded, superseded_by: "2015"}
+  "IRC:67":
+    title: Code of Practice for Road Signs
+    editions:
+      "2022": {status: current}
+      "2012": {status: superseded, superseded_by: "2022", note: "Road signs code revised in 2022"}
+  "IRC:112":
+    title: Code of Practice for Concrete Road Bridges (limit state)
+    editions:
+      "2020": {status: current}
+      "2011": {status: superseded, superseded_by: "2020"}
+  "IRC:21":
+    title: Standard Specifications and Code of Practice for Road Bridges, Section III (working stress)
+    withdrawn_by: "IRC:112-2020"
+    note: Working stress concrete bridge code replaced by the limit state code IRC:112
+  "IRC:18":
+    title: Design Criteria for Prestressed Concrete Road Bridges
+    withdrawn_by: "IRC:112-2020"
+    note: Prestressed concrete bridge code merged into IRC:112
+  "MoRTH Specifications":
+    title: MoRTH Specifications for Road and Bridge Works
+    editions:
+      "5th Revision": {status: current}
+      "4th Revision": {status: superseded, superseded_by: "5th Revision", note: "Legacy MoRTH specification revision"}
+
+# Limits the compliance checks apply, per manual and edition. Terrain: plain/rolling (the sample curve report
+# states "Plain & Rolling" for the whole project); add other terrains as further keys when a DPR needs them.
+limits:
+  "IRC:SP:84":
+    "2014":
+      verified: text
+      source_note: "IRC:SP:84-2014 read from the standard (law.resource.org/pub/in/bis/irc/irc.gov.in.sp.084.2014.pdf)"
+      design_speed:
+        ruling_kmph: 100
+        minimum_kmph: 80
+        clause: "IRC:SP:84-2014 Table 2.1 and cl. 2.2.2: minimum design speed only where site conditions are restrictive, and such stretches shall be indicated as deviations in Schedule D"
+      horizontal_radius:
+        desirable_min_m: 400
+        absolute_min_m: 250
+        clause: "IRC:SP:84-2014 Table 2.6 and cl. 2.9.4: radius not less than the desirable minimum (400 m, plain/rolling) except sections indicated in Schedule B, and never less than the absolute minimum (250 m)"
+      superelevation:
+        max_below_desirable_pct: 7.0
+        max_above_desirable_pct: 5.0
+        clause: "IRC:SP:84-2014 cl. 2.9.3"
+      gradient:
+        ruling_pct: 2.5
+        limiting_pct: 3.3
+        clause: "IRC:SP:84-2014 Table 2.8: ruling gradient 2.5%, limiting gradient 3.3% (plain/rolling); limiting gradient only in difficult situations and for short lengths"
+      vertical_clearance:
+        min_m: 5.5
+        clause: "IRC:SP:84-2014 Section 2, vertical clearance at vehicular underpasses: not less than 5.5 m"
+      vertical_curves:
+        clause: "IRC:SP:84-2014 cl. 2.9.6.4: vertical curves per IRC:SP:23. Minimum K checked against the value the DPR curve report itself states"
+    "2019":
+      verified: derived
+      source_note: "Values unchanged from the 2014 edition for plain/rolling terrain (design speed 100/80 km/h, radius 400/250 m, gradient 2.5/3.3%, clearance 5.5 m). Clause numbers follow the 2014 text; confirm both against the printed 2019 edition."
+      design_speed:
+        ruling_kmph: 100
+        minimum_kmph: 80
+        clause: "IRC:SP:84-2019 Section 2, design speed (2014 edition Table 2.1, cl. 2.2.2): minimum design speed only where site conditions are restrictive, and such stretches shall be indicated as deviations in Schedule D"
+      horizontal_radius:
+        desirable_min_m: 400
+        absolute_min_m: 250
+        clause: "IRC:SP:84-2019 Section 2, horizontal curves (2014 edition Table 2.6, cl. 2.9.4): desirable minimum 400 m, absolute minimum 250 m (plain/rolling); below desirable only in sections indicated in Schedule B"
+      superelevation:
+        max_below_desirable_pct: 7.0
+        max_above_desirable_pct: 5.0
+        clause: "IRC:SP:84-2019 Section 2, superelevation (2014 edition cl. 2.9.3)"
+      gradient:
+        ruling_pct: 2.5
+        limiting_pct: 3.3
+        clause: "IRC:SP:84-2019 Section 2, gradients (2014 edition Table 2.8): ruling 2.5%, limiting 3.3% (plain/rolling); limiting gradient only in difficult situations and for short lengths"
+      vertical_clearance:
+        min_m: 5.5
+        clause: "IRC:SP:84-2019 Section 2, vertical clearance at underpasses: not less than 5.5 m for vehicular underpasses"
+      vertical_curves:
+        clause: "IRC:SP:84-2019 Section 2, vertical curves per IRC:SP:23. Minimum K checked against the value the DPR curve report itself states"
+
+# Words that mark the lane configuration of the project in its own name (project.yaml name) or in Schedule A.
+lane_words:
+  2: ["two lan", "2-lan", "2 lan", "two-lan"]
+  4: ["four lan", "4-lan", "4 lan", "four-lan"]
+  6: ["six lan", "6-lan", "6 lan", "six-lan"]

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MargSutra · DPR Review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 36'%3E%3Cpath d='M2.5 34.5V13a11.5 11.5 0 0 1 23 0v21.5Z' fill='%23fff' stroke='%2317191b' stroke-width='1.8'/%3E%3Cpath d='M3.4 13a10.6 10.6 0 0 1 21.2 0Z' fill='%23f2c200'/%3E%3Cpath d='M9 33.6c0-6.4 10.6-5.6 10.6-11.4 0-3.6-5.6-3.4-5.6-6.4' fill='none' stroke='%231d6b42' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{ "imports": { "three": "/static/vendor/three/three.module.min.js" } }</script>
+<script>document.documentElement.dataset.theme = localStorage.getItem("ms-theme") || "light";
+  var msLang = new URLSearchParams(location.search).get("lang");  // ?lang=hi or ?lang=en opens the app in that language
+  if (msLang === "hi" || msLang === "en") localStorage.setItem("ms-lang", msLang);
+  document.documentElement.lang = localStorage.getItem("ms-lang") === "hi" ? "hi" : "en";</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <!-- severity as IRC sign classes: the same mark at list, road band and memo scale -->
+  <symbol id="mk-Critical" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="var(--crit)"/><rect x="4.4" y="8.3" width="11.2" height="3.4" rx=".7" fill="#fff"/></symbol>
+  <symbol id="mk-Major" viewBox="0 0 20 20"><path d="M10 2.2 18.6 17.4H1.4Z" fill="#fff" stroke="var(--major)" stroke-width="2.6" stroke-linejoin="round"/><rect x="9.05" y="7.2" width="1.9" height="5.4" rx=".5" fill="#17191b"/><circle cx="10" cy="14.6" r="1.1" fill="#17191b"/></symbol>
+  <symbol id="mk-Minor" viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="2.5" fill="var(--minor)"/><rect x="6" y="9" width="8" height="2" rx=".5" fill="#fff"/></symbol>
+  <symbol id="mk-Advisory" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="2" fill="var(--adv)"/><circle cx="10" cy="6.3" r="1.4" fill="#fff"/><rect x="8.9" y="8.6" width="2.2" height="6.6" rx=".5" fill="#fff"/></symbol>
+  <symbol id="logo-mark" viewBox="0 0 28 36"><path d="M2.5 34.5V13a11.5 11.5 0 0 1 23 0v21.5Z" fill="#fff" stroke="#17191b" stroke-width="1.8"/>
+    <path d="M3.4 13a10.6 10.6 0 0 1 21.2 0Z" fill="var(--nh)"/><path d="M3.4 13h21.2" stroke="#17191b" stroke-width="1.2"/>
+    <path d="M9 33.6c0-6.4 10.6-5.6 10.6-11.4 0-3.6-5.6-3.4-5.6-6.4" fill="none" stroke="var(--board)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M9 33.6c0-6.4 10.6-5.6 10.6-11.4 0-3.6-5.6-3.4-5.6-6.4" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" stroke-dasharray="1.6 2"/></symbol>
+</svg>
+
+<header class="board">
+  <div class="board-row">
+    <a class="brand" href="#projects" aria-label="MargSutra projects">
+      <svg class="mark" width="30" height="38" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span><b>Marg<i>Sutra</i></b><small data-t>DPR appraisal workbench</small></span>
+    </a>
+    <a id="homeBtn" class="projbtn" href="#projects" title="All projects"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="1.5" y="9" width="5.5" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="5.5" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span data-t>Projects</span></a>
+    <div class="pkg">
+      <a id="projName" class="pkgname" href="#projects" title="All projects" data-no-t>Loading the package…</a>
+      <div class="badges" id="badges"></div>
+    </div>
+    <a id="boardGate" class="boardgate" href="#overview"></a>
+    <div class="prefs" role="group" aria-label="Help and display">
+      <button type="button" id="infoBtn" class="pref" title="Guide to this page (?)" aria-label="Guide to this page"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="6.2" r="1.25" fill="currentColor"/>
+        <rect x="9.1" y="8.6" width="1.8" height="6.2" rx=".6" fill="currentColor"/></svg></button>
+      <button type="button" id="langBtn" class="pref"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M2.5 15.5 6 5.5l3.5 10M3.8 12h4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="15.2" y="15.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" font-family="Nirmala UI, Mangal, sans-serif">अ</text></svg></button>
+      <button type="button" id="themeBtn" class="pref"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+        <g class="ico-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="3.6"/>
+          <path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></g>
+        <path class="ico-moon" d="M15.8 12.6A6.8 6.8 0 0 1 7.4 4.2a6.8 6.8 0 1 0 8.4 8.4Z" fill="currentColor"/></svg></button>
+      <div class="whowrap">
+        <button type="button" id="whoBtn" class="pref who-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="whoPop" data-no-t>
+          <svg class="ico-user" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M3.6 17.2c.9-3.3 3.4-5 6.4-5s5.5 1.7 6.4 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="whoInit"></span></button>
+        <div id="whoPop" class="whopop" role="dialog" aria-labelledby="whoLabel" hidden>
+          <label id="whoLabel" for="reviewer">Reviewing officer</label>
+          <input id="reviewer" class="who" placeholder="Your name" autocomplete="name" maxlength="80">
+          <p class="muted small">Saved with every verdict in the audit trail</p>
+          <div class="whoact"><button type="button" class="btn primary" id="whoSave">Save</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav id="tabs" aria-label="Views">
+    <a href="#overview"><span data-t>Overview</span></a>
+    <a href="#review"><span data-t>Findings</span> <em id="navCount" title="Critical observations not rejected"></em></a>
+    <a href="#map"><span data-t>Road map</span></a>
+    <a href="#coverage"><span data-t>Coverage</span></a>
+    <a href="#rules"><span data-t>Clause library</span></a>
+    <a href="#letter"><span data-t>Memo &amp; letter</span></a>
+    <a href="#compare"><span data-t>Revisions</span></a>
+    <a href="#documents"><span data-t>Documents</span></a>
+    <a href="#audit"><span data-t>Audit trail</span></a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="#ai"><span data-t>AI second opinion</span></a>
+    <a href="#ask"><span data-t>Ask the DPR</span></a>
+    <a href="#run"><span data-t>Run review</span></a>
+  </nav>
+</header>
+
+<main class="main">
+<header class="top">
+  <h1 id="pageTitle">Overview</h1>
+  <span class="machine-note" data-t>Machine-generated findings · for officer review</span>
+  <div class="actions">
+    <div class="progress" title="Findings reviewed by the officer"><div id="progBar"></div><span id="progTxt"></span></div>
+    <a class="btn" id="xlsxBtn" href="/api/export.xlsx?scope=true"><span data-t>Excel register</span></a>
+    <button type="button" class="btn" id="printBtn" title="Print this view (Ctrl+P)"><span data-t>Print</span></button>
+    <a class="btn" id="letterBtn" href="#letter"><span data-t>Review memorandum</span></a>
+  </div>
+</header>
+
+<div id="staleNote" class="stalenote" role="status" hidden></div>
+
+<section id="view-projects" class="view welcome" hidden>
+  <aside class="wside" aria-label="How a review goes">
+    <h2 data-t>How a review goes</h2>
+    <ol class="howto">
+      <li><span class="plate step-n">1</span><div><b data-t>Create a project</b><span data-t>One for each DPR: its name and NH number.</span></div></li>
+      <li><span class="plate step-n">2</span><div><b data-t>Add the DPR files</b><span data-t>Drop all of them at once; each finds its place by its name.</span></div></li>
+      <li><span class="plate step-n">3</span><div><b data-t>Run the review</b><span data-t>A few minutes for a full package: the documents are checked against each other and the IRC limits.</span></div></li>
+      <li><span class="plate step-n">4</span><div><b data-t>Decide and send</b><span data-t>Confirm or reject each observation, then download the memorandum.</span></div></li>
+    </ol>
+    <dl class="keys">
+      <div><dt><kbd>N</kbd></dt><dd data-t>New project</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd data-t>Search</dd></div>
+      <div><dt><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd></dt><dd data-t>Choose and open</dd></div>
+    </dl>
+  </aside>
+  <div class="wmain">
+    <div class="whead">
+      <div><h1 data-t>Projects</h1><p class="muted" id="projCount"></p></div>
+      <div class="wtools">
+        <input type="search" id="projQ" placeholder="Search projects" data-tp="Search projects" aria-label="Search projects" autocomplete="off">
+        <button type="button" class="btn primary" id="newProjBtn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-t>New project</span> <kbd>N</kbd></button>
+      </div>
+    </div>
+    <h2 class="rhead" data-t>Recent projects</h2>
+    <ol id="projList" class="recent"></ol>
+  </div>
+  <div id="pmenu" class="pmenu" role="menu" hidden>
+    <button type="button" role="menuitem" data-act="rename"><span data-t>Rename</span></button>
+    <button type="button" role="menuitem" data-act="archive"><span data-t>Archive</span></button>
+  </div>
+</section>
+
+<section id="view-overview" class="view">
+  <div id="gate" class="gate"></div>
+  <div class="card road ovroad">
+    <div class="cardhead"><h2 id="roadTitle">Along the road</h2>
+      <div class="legend"><span><svg class="mk" width="14" height="14"><use href="#mk-Critical"/></svg><span data-t>Critical</span></span><span><svg class="mk" width="14" height="14"><use href="#mk-Major"/></svg><span data-t>Major</span></span>
+        <span><svg class="mk" width="14" height="14"><use href="#mk-Minor"/></svg><span data-t>Minor</span></span><span><svg class="mk" width="14" height="14"><use href="#mk-Advisory"/></svg><span data-t>Advisory</span></span>
+        </div></div>
+    <svg id="ovStrip" role="img" aria-label="Observations by design chainage"></svg>
+  </div>
+  <div class="cols">
+    <div class="card"><div class="cardhead"><h2 data-t>Observations by severity</h2></div><div id="kpis" class="ledger"></div><div id="reviewMeter" class="review-meter"></div></div>
+    <div class="stack">
+      <div class="card"><div class="cardhead"><h2 data-t>Check coverage</h2><a href="#coverage" class="small">All 41 checks</a></div><div id="ovCoverage"></div></div>
+      <div class="card"><div class="cardhead"><h2 data-t>Start with these</h2><span id="ovNextCount" class="muted small"></span></div><div id="ovNext" class="nextlist"></div></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="card"><div class="cardhead"><h2 data-t>Submitted DPR package</h2><a href="#documents" class="small">Full register</a></div><div id="ovDocs"></div></div>
+    <div class="card"><div class="cardhead"><h2 data-t>Deficiency density</h2><span class="muted small" data-t>per 100 pages</span></div><div id="ovDensity"></div></div>
+  </div>
+</section>
+
+<section id="view-review" class="view" hidden>
+  <div class="road revroad"><svg id="strip" role="img" aria-label="Observations by design chainage; the selected one is pinned"></svg><div id="stripTip" class="tip"></div></div>
+  <div class="split">
+    <aside class="list" aria-label="Worklist">
+      <div class="filters">
+        <div class="sevbar" id="sevbar" role="group" aria-label="Severity filter"></div>
+        <input id="q" type="search" placeholder="Search chainage, structure, clause   ( / )" data-tp="Search chainage, structure, clause   ( / )" aria-label="Search findings">
+        <div class="row">
+          <select id="fFamily" aria-label="Family"><option value="" data-t>All families</option></select>
+          <select id="fDoc" aria-label="Document"><option value="" data-t>All documents</option></select>
+          <select id="fVerdict" aria-label="Verdict">
+            <option value="" data-t>Any verdict</option><option value="none" data-t>Not reviewed</option>
+            <option value="true" data-t>Confirmed</option><option value="false" data-t>Rejected</option><option value="unsure" data-t>Unsure</option>
+          </select>
+          <select id="fAI" aria-label="AI opinion">
+            <option value="" data-t>Any AI opinion</option><option value="likely_true" data-t>AI: likely true</option>
+            <option value="likely_false" data-t>AI: likely false</option><option value="needs_engineer" data-t>AI: needs engineer</option>
+            <option value="none" data-t>No AI opinion</option>
+          </select>
+        </div>
+      </div>
+      <div id="count" class="count" aria-live="polite"></div>
+      <ol id="items" role="listbox" aria-label="Observations"></ol>
+    </aside>
+    <article id="detail" class="detail" aria-live="polite"><p class="empty">Select a finding.</p></article>
+  </div>
+</section>
+
+<section id="view-map" class="view" hidden>
+  <div class="card mapcard">
+    <div class="cardhead maphead">
+      <div class="seg" role="group" aria-label="Map view">
+        <button type="button" class="on" data-mode="2d" aria-pressed="true"><span data-t>Plan</span></button>
+        <button type="button" data-mode="3d" aria-pressed="false"><span data-t>3D corridor</span></button>
+      </div>
+      <label class="mapbase" id="mapBaseWrap"><span data-t>Background</span>
+        <select id="mapBase">
+          <option value="none" data-t>None (works offline)</option>
+          <option value="street" data-t>Street map (internet)</option>
+          <option value="satellite" data-t>Satellite (internet)</option>
+        </select></label>
+      <div class="maplayers" role="group" aria-label="Layers">
+        <label><input type="checkbox" id="layFindings" checked> <span data-t>Observations</span></label>
+        <label><input type="checkbox" id="layStructures" checked> <span data-t>Structures</span></label>
+        <label><input type="checkbox" id="layCurves"> <span data-t>Curves</span></label>
+      </div>
+      <a class="btn ghost" id="geojsonBtn" href="/api/alignment.geojson" title="Centre line and observations for QGIS or Google Earth"><span data-t>GIS layer (GeoJSON)</span></a>
+    </div>
+    <div class="mapstage">
+      <div id="map2d" class="mapbox" role="application" aria-label="Plan of the alignment with observations"></div>
+      <div id="map3d" class="mapbox" hidden role="application" aria-label="3D corridor with observations"></div>
+      <aside id="mapInfo" class="mapinfo" aria-live="polite"></aside>
+    </div>
+    <div class="maplegend">
+      <span><i class="dot Critical"></i><span data-t>Critical</span></span><span><i class="dot Major"></i><span data-t>Major</span></span>
+      <span><i class="dot Minor"></i><span data-t>Minor</span></span><span><i class="dot Advisory"></i><span data-t>Advisory</span></span>
+      <span><i class="sq"></i><span data-t>Bridge, underpass, culvert or junction</span></span>
+      <span class="muted" id="mapNote"></span>
+    </div>
+  </div>
+</section>
+
+<section id="view-coverage" class="view" hidden>
+  <div class="card covsum" id="covKpis"></div>
+  <div class="card accuracy" id="accuracy"></div>
+  <div class="card"><table class="grid" id="covTable"></table></div>
+  <h2 class="gap">Tables no rule reads</h2>
+  <div class="card"><table class="grid" id="unmappedTable"></table></div>
+</section>
+
+<section id="view-rules" class="view" hidden>
+  <div id="rulesHead"></div>
+  <div class="cols">
+    <div class="card"><div class="cardhead"><h2 data-t>Limits applied</h2></div><table class="grid" id="limitsTable"></table></div>
+    <div class="card"><div class="cardhead"><h2 data-t>Code editions</h2></div><table class="grid" id="editionsTable"></table></div>
+  </div>
+</section>
+
+<section id="view-ai" class="view" hidden>
+  <form class="card aikey" id="aiKeyForm" autocomplete="off">
+    <label for="aiKeyInput"><b data-t>Gemini API key</b></label>
+    <p class="muted small" id="aiKeyNote" data-t>Paste your key to switch on the AI second opinion and Ask the DPR with Gemini. It is kept on this computer only (in your user folder, outside the project) and never shown again. When you save, the app asks Google whether the key works. Get a key at aistudio.google.com/apikey.</p>
+    <div class="aikeyrow"><input type="password" id="aiKeyInput" placeholder="Paste the key here"spellcheck="false" autocomplete="off">
+      <button type="submit" class="btn primary" id="aiKeySave"><span data-t>Save key</span></button>
+      <button type="button" class="btn" id="aiKeyRemove" hidden><span data-t>Remove key</span></button></div>
+    <p class="small" id="aiKeyState"></p>
+  </form>
+  <div id="aiStatus"></div>
+  <button class="btn primary" id="aiRunBtn">Run AI review (all findings)</button>
+  <button class="btn" id="aiSumBtn">Rewrite summary only</button>
+  <div id="aiSummary" class="aisum"></div>
+</section>
+
+<section id="view-ask" class="view" hidden>
+  <div class="chat" id="chatLog"></div>
+  <div class="suggest" id="chatSuggest">
+    <button class="btn" data-q="What are the critical findings and are they confirmed?">Critical findings</button>
+    <button class="btn" data-q="What is at chainage 138+690? Curve, structures and findings.">What is at 138+690?</button>
+    <button class="btn" data-q="List the minor bridges in Schedule B and any findings about them.">Minor bridges</button>
+    <button class="btn" data-q="Which findings does the AI think are false, and why?">AI doubts</button>
+  </div>
+  <form id="chatForm" class="chatform"><input id="chatQ" placeholder="e.g. Why is F037 major?  ·  What is the design speed at 140+000?" autocomplete="off">
+    <button class="btn primary">Ask</button></form>
+</section>
+
+<section id="view-letter" class="view" hidden>
+  <div class="letterbar">
+    <label><input type="checkbox" id="letterAll"> include findings not yet confirmed</label>
+    <a class="btn primary" id="memoDocx" href="/api/memo.docx?scope=true">Download review memorandum (Word)</a>
+    <a class="btn" id="letterDocx" href="/api/letter.docx?scope=true">Letter to consultant (Word)</a>
+  </div>
+  <div class="letterwrap">
+    <article id="letterOut" class="letter"></article>
+    <aside id="letterSum" class="card lettersum"></aside>
+  </div>
+</section>
+
+<section id="view-documents" class="view" hidden>
+  <div id="projDocs" class="card projdocs"></div>
+  <div id="regWrap" hidden><h2 class="gap" data-t>Files as reviewed</h2>
+  <div class="card"><table class="grid" id="docTable"></table></div></div>
+</section>
+
+<section id="view-compare" class="view" hidden>
+  <ol class="steps">
+    <li><span class="plate step-n">1</span><div>
+      <h2 data-t>Before the consultant resubmits</h2>
+      <button class="btn" id="baselineBtn">Save current findings as baseline</button><div id="baselineState"></div></div></li>
+    <li><span class="plate step-n">2</span><div>
+      <h2 data-t>After the revised DPR is checked</h2>
+      <div id="compareOut"></div></div></li>
+    <li><span class="plate step-n">3</span><div>
+      <h2>Check the consultant's compliance statement</h2>
+      <textarea id="stmt" rows="7" placeholder="Obs. F001 – Complied, radius increased to 260 m ..."></textarea>
+      <div class="row-btns"><button class="btn primary" id="stmtBtn">Check replies</button>
+        <button class="btn" id="stmtSample">Load sample statement</button></div>
+      <div id="stmtOut"></div></div></li>
+  </ol>
+</section>
+
+<section id="view-run" class="view" hidden>
+  <div class="card runcard">
+    <div class="cardhead"><h2 id="runHead" data-no-t>Review the DPR package</h2><button class="btn primary" id="runBtn">Run pipeline</button></div>
+    <ol id="runLog" class="runsteps"></ol>
+  </div>
+</section>
+
+<section id="view-audit" class="view" hidden>
+  <div id="chainStatus" class="chain"></div>
+  <div class="card"><table class="grid" id="auditTable"></table></div>
+  <h2 class="gap">Review memory</h2>
+  <div class="card"><table class="grid" id="memoryTable"></table></div>
+</section>
+</main>
+
+<dialog id="newProj" class="newproj" aria-labelledby="npTitle">
+  <form method="dialog" id="npForm">
+    <h2 id="npTitle" data-no-t>New project</h2>
+    <label><span data-t>Project name</span><input id="npName" required maxlength="120" placeholder="e.g. NH-48 Vadodara – Bharuch (6-laning)" autocomplete="off"></label>
+    <label class="nhfield"><span data-t>NH number</span><input id="npNH" maxlength="20" placeholder="e.g. 48" autocomplete="off"></label>
+    <p class="muted small" data-t>A document that names another NH is flagged, so the NH number catches copy-paste from another DPR.</p>
+    <div class="row-btns"><button type="submit" class="btn primary" id="npCreate" value="create" data-no-t>Create project</button>
+      <button type="button" class="btn" id="npCancel"><span data-t>Cancel</span></button></div>
+  </form>
+</dialog>
+<dialog id="archDlg" class="newproj" aria-labelledby="archTitle">
+  <form method="dialog">
+    <h2 id="archTitle" data-t>Archive this project?</h2>
+    <p><b id="archName" data-no-t></b></p>
+    <p class="muted" data-t>It leaves the list. Nothing is deleted: its files, verdicts and audit trail move to the archive folder and can be brought back.</p>
+    <p class="mono small" id="archPath" data-no-t></p>
+    <div class="row-btns"><button type="button" class="btn primary" id="archOk"><span data-t>Archive</span></button>
+      <button type="button" class="btn" id="archNo"><span data-t>Cancel</span></button></div>
+  </form>
+</dialog>
+<dialog id="structDlg" class="newproj structdlg" aria-labelledby="sdTitle">
+  <div class="sdhead"><div><h2 id="sdTitle" data-no-t></h2><p class="num muted" id="sdSub" data-no-t></p></div>
+    <button type="button" class="tour-x" id="sdClose" aria-label="Close"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 12 12M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="sdview" id="sdView" hidden><button type="button" class="btn" id="sdViewBack"><span data-t>Back to the analysis</span></button>
+    <img id="sdViewImg" alt="Full DPR page"></div>
+  <div id="sdBody" data-no-t></div>
+</dialog>
+<div id="modal" class="modal" hidden><div class="modal-body"><button class="close" id="modalClose" aria-label="Close page view"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 12 12M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><img id="modalImg" alt="Full DPR page" hidden></div></div>
+<div id="tour" class="tour" hidden>
+  <div class="tour-ring" aria-hidden="true"></div>
+  <div class="tour-card" role="dialog" aria-modal="false" aria-labelledby="tourTitle">
+    <div class="tour-head"><svg class="mk" width="22" height="22" aria-hidden="true"><use href="#mk-Advisory"/></svg><h2 id="tourTitle"></h2>
+      <button type="button" class="tour-x" id="tourClose" aria-label="Close the guide"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 12 12M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+    <p id="tourBody"></p>
+    <div class="tour-foot"><span id="tourStep" class="num"></span>
+      <button type="button" class="btn" id="tourBack"></button><button type="button" class="btn primary" id="tourNext"></button></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

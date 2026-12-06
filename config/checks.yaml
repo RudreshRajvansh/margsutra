@@ -1,0 +1,118 @@
+# Check engine settings: which checks run, how severe each finding is, and
+# the small lookup tables the checks need. Severity scale:
+#   Critical - affects approval, safety or cost
+#   Major    - a real inconsistency or omission an officer must resolve
+#   Minor    - numbering, naming or arithmetic slips with little effect
+#   Advisory - worth a look; may be intended
+
+severity:
+  summary_count_mismatch: Major
+  serial_numbering: Minor
+  opening_reduced: Major
+  junction_type_changed: Advisory
+  existing_structure_not_covered: Major
+  existing_junction_not_covered: Minor
+  rebuild_without_existing: Minor
+  empty_appendix: Major
+  tcs_gap_or_overlap: Major
+  length_mismatch: Minor
+  side_sum_mismatch: Minor
+  total_row_mismatch: Minor
+  clearance_below_standard: Critical
+  speed_below_minimum: Critical
+  speed_deviation_not_listed: Major
+  radius_below_absolute: Critical
+  radius_below_desirable: Major
+  gradient_above_limiting: Major
+  gradients_above_ruling: Advisory
+  k_below_stated_minimum: Major
+  spreadsheet_errors_cost: Major
+  spreadsheet_errors_other: Minor
+  typed_over_formula: Major
+  curve_data_not_stated: Advisory
+  superelevation_above_limit: Major
+  governing_manual_conflict: Major
+  drawing_vs_curve_report: Major
+  drawing_curve_missing: Major
+  drawing_box_incomplete: Minor
+  drawing_grade_mismatch: Major
+  drawing_culvert_mismatch: Major
+  drawing_culvert_not_in_schedule: Major
+  schedule_culvert_not_drawn: Major
+  pavement_layers_differ: Major
+  furniture_structure_mismatch: Major
+  furniture_structure_not_in_schedule: Major
+  furniture_existing_not_in_schedule_a: Minor
+  schedule_structure_not_on_furniture: Minor
+  sign_count_mismatch: Major
+  sign_inventory_mismatch: Minor
+  wrong_project_text: Major
+  slide_structure_mismatch: Major
+  slide_structure_not_in_schedule: Minor
+  slide_cost_mismatch: Major
+  recap_total_mismatch: Major
+  boq_line_arithmetic: Minor
+  boq_total_mismatch: Minor
+  boq_vs_recap: Major
+  boq_numbering: Minor
+  boq_quantity_vs_schedule: Major
+  boq_layer_thickness: Major
+  kmz_station_spacing: Major
+  kmz_curve_missing: Major
+  kmz_vs_curve_report: Major
+  # further checks (src/extra_checks.py)
+  superseded_code_in_schedule: Major
+  superseded_code_in_report: Advisory
+  manual_lane_mismatch: Critical
+  clearance_standard_below_code: Critical
+  duplicate_structure_row: Major
+  structure_outside_extent: Major
+  clearance_class_missing: Major
+  length_not_reconciled: Advisory
+  recap_formula_mismatch: Major
+  boq_duplicate_line: Minor
+
+# Two stretches closer than this (m) are treated as one; uncovered bits shorter than this are ignored.
+speed_stretch_tolerance_m: 50
+
+# How long a range must be off before it is reported (metres).
+length_tolerance_m: 1.0
+
+# Summary tables -> the item lists they count.
+# match: {kind: [...], attr: {name: value}}  (attr narrows by an attribute value)
+summaries:
+  schB:
+    Flyover: {kind: [flyover]}
+    Major Bridge: {kind: [major_bridge]}
+    Minor Bridge: {kind: [minor_bridge]}
+    Canal Syphon: {kind: [canal_syphon]}
+    ROB: {kind: [rob]}
+    VUP: {kind: [vup]}
+    LVUP: {kind: [lvup]}
+    SVUP: {kind: [svup]}
+    Box Culverts: {kind: [box_culvert]}
+    Pipe Culverts: {kind: [pipe_culvert]}
+    PUP: {kind: [pup]}
+    FOB: {kind: [fob]}
+  schA:
+    No. of Major Bridges: {kind: [major_bridge]}
+    No. of Railway Over Bridges: {kind: [rob]}
+    No. of Grade Separators: {kind: [grade_separator]}
+    No. of Minor Bridges: {kind: [minor_bridge]}
+    No. of Vehicular and Non-Vehicular Underpasses: {kind: [underpass]}
+    No. of Box Culverts: {kind: [culvert], attr: {culvert_type: box_culvert}}
+    No. of Pipe Culverts: {kind: [culvert], attr: {culvert_type: pipe_culvert}}
+    No. of Slab Culverts: {kind: [culvert], attr: {culvert_type: slab_culvert}}
+
+# Schedule B 2.6.2 sets minimum clearances per underpass type; each underpass is checked against it.
+clearance_standard:
+  vup: Vehicular Underpass (VUP)
+  lvup: Light Vehicular Underpass (LVUP)
+  svup: Smaller Vehicular Underpass (SVUP)
+
+# Tables whose columns extract badly (merged headers), so their totals are not checked yet.
+skip_total_kinds: [utility_electrical, utility_water, utility_gas]
+
+# Item kinds whose "length" column is the chainage range length.
+range_length_kinds: [tcs_segment, retaining_wall, breast_wall, land_use, row_width, carriageway_segment,
+                     work_zone, overlay, nalla_realignment, project_segment, realignment, bypass]
