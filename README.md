@@ -1,3 +1,10 @@
+---
+title: MargSutra
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # MargSutra — automated review of highway DPRs
 
 **NHAI Innovation Hackathon 8.0 · Automated review and validation of Detailed Project Reports**
@@ -155,9 +162,12 @@ python src/intake.py && python src/pagetext.py && python src/reader.py && python
 ### Docker
 
 ```bash
-docker build -t margsutra .
+docker build -t margsutra .                               # the app
+docker build -t margsutra --build-arg WITH_HINDI=1 .      # the app + Hindi translation suite (about 3 GB more)
 docker run -p 8000:8000 -v "$PWD/projects:/app/projects" -v "$PWD/out:/app/out" margsutra
 ```
+
+The Hindi build needs `HF_TOKEN` at run time (see below); it fetches the translation model once into `out/hf`.
 
 ### On a server (online)
 
@@ -168,16 +178,36 @@ environment variables:
 |---|---|
 | `MARGSUTRA_PASSWORD` | The browser asks for this password before anything is shown (any user name). **Always set it on a server**: without it anyone with the link can open the projects |
 | `GEMINI_API_KEY` | Optional, for the AI second opinion and Ask with Gemini |
+| `HF_TOKEN` | Hindi build only: a Hugging Face *read* token of an account that accepted the terms of [ai4bharat/indictrans2-en-indic-dist-200M](https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M); the model is fetched once at first start |
 
 Give the server **at least 2 GB of memory** (OCR and large drawings need it) and a **persistent disk** mounted at
 `/app/projects`, so projects and verdicts survive a restart. No DPR is built into the image: after logging in,
 create a project and upload the documents (or one ZIP of the package). DPR documents are confidential: upload them
 only to a server NHAI has approved.
 
-**Render** (simplest; connects to the GitHub repository)
+**Hugging Face Spaces** (free, 16 GB memory: runs everything, Gemini and Hindi translation included)
+
+1. huggingface.co → *New Space* → SDK **Docker** → *Blank* → hardware *CPU basic (free)*. Public, so judges can
+   open it (the password still protects it), or private.
+2. *Settings → Variables and secrets*:
+   - variable `WITH_HINDI` = `1` (passed to the build, adds the translation suite)
+   - secrets `MARGSUTRA_PASSWORD`, `GEMINI_API_KEY`, `HF_TOKEN`
+3. Push this repository to the Space (its settings come from the block at the top of this README):
+   ```bash
+   git remote add space https://huggingface.co/spaces/<user>/<space-name>
+   git push space main
+   ```
+   Git asks for a Hugging Face *write* token as the password.
+4. The first build takes about 10 minutes. Open the app at `https://<user>-<space-name>.hf.space` (the direct
+   address; the password prompt can be hidden inside the Space page's frame).
+
+The free Space's disk is cleared when it restarts or sleeps (after 48 hours unused): projects then need uploading
+again, and the model is fetched again at start. Persistent storage is a paid add-on.
+
+**Render** (connects to the GitHub repository)
 
 1. render.com → *New* → *Web Service* → connect GitHub and pick this repository.
-2. *Language / Runtime*: **Docker** (it finds the `Dockerfile`). Instance type with 2 GB or more.
+2. *Language / Runtime*: **Docker** (it finds the `Dockerfile`). Instance type with 2 GB or more (4 GB with Hindi).
 3. *Environment*: add `MARGSUTRA_PASSWORD` and, if wanted, `GEMINI_API_KEY`.
 4. *Disks*: add a disk mounted at `/app/projects` (1–5 GB).
 5. *Create Web Service*. Each push to `main` redeploys. The app is at `https://<service-name>.onrender.com`.
@@ -195,7 +225,8 @@ Put HTTPS in front (Caddy, nginx or the cloud's load balancer) before real use.
 **Google Cloud Run**: `gcloud run deploy margsutra --source . --memory 2Gi --set-env-vars MARGSUTRA_PASSWORD=...`
 (Cloud Run's disk is temporary: projects last only while an instance runs, enough for a demonstration).
 
-The server image, like the Windows app, leaves out the Hindi translation suite.
+Build with `--build-arg WITH_HINDI=1` (on Render and Hugging Face, an environment variable `WITH_HINDI=1` is passed to the build) and set `HF_TOKEN` for Hindi translation on the
+server; the default image, like the Windows app, leaves the translation suite out.
 
 ---
 
